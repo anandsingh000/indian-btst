@@ -1,0 +1,76 @@
+⏳ Fetching 1-year daily candles from Upstox…
+   NIFTY 257 | BANKNIFTY 257 | SENSEX 257 | VIX 257 candles  (0.1s, 0.1s, 0.1s, 0.1s)
+
+==========================================================================
+📊 NIFTY 50 — BTST model backtest (1 saal, 256 trading days)
+==========================================================================
+  Up days                         : 50.0%
+  BTST win rate (net charges)     : 39.5%
+  Avg 1-day option return         : -0.32%
+  Avg net P&L per lot             : +132 ₹  (lot 65)
+  Avg theta drag per day          : -13.30% of premium
+  Avg break-even move needed      : 39.9 pts (0.16%)
+  Avg VIX change overnight        : +0.01 pts
+  Greeks-approx error vs full BS  : 4.90% of premium (avg)
+  Best / worst day (net, per lot) : +42311 ₹ / -13384 ₹
+
+  Bucket (next-day move) |   n | avg opt ret | win%  | avg VIX Δ | avg net ₹/lot
+  -----------------------+-----+-------------+-------+-----------+---------------
+  ≤ -2%                  |   6 |      -83.6% |    0% |    +2.57  |     -11480
+  -2% .. -1%             |  25 |      -78.1% |    0% |    +1.43  |      -8158
+  -1% .. -0.5%           |  34 |      -60.3% |    0% |    +0.31  |      -5903
+  -0.5% .. 0%            |  63 |      -34.9% |    0% |    +0.02  |      -3174
+  0% .. +0.5%            |  55 |       +5.2% |   51% |    -0.22  |       +375
+  +0.5% .. +1%           |  42 |      +52.7% |  100% |    -0.53  |      +5143
+  +1% .. +2%             |  26 |     +109.7% |  100% |    -0.81  |     +12319
+  ≥ +2%                  |   5 |     +253.9% |  100% |    -0.82  |     +30087
+
+==========================================================================
+📊 BANK NIFTY — BTST model backtest (1 saal, 256 trading days)
+==========================================================================
+  Up days                         : 49.6%
+  BTST win rate (net charges)     : 42.6%
+  Avg 1-day option return         : +8.70%
+  Avg net P&L per lot             : +1170 ₹  (lot 30)
+  Avg theta drag per day          : -13.27% of premium
+  Avg break-even move needed      : 94.0 pts (0.16%)
+  Avg VIX change overnight        : +0.01 pts
+  Greeks-approx error vs full BS  : 15.74% of premium (avg)
+  Best / worst day (net, per lot) : +73661 ₹ / -16745 ₹
+
+  Bucket (next-day move) |   n | avg opt ret | win%  | avg VIX Δ | avg net ₹/lot
+  -----------------------+-----+-------------+-------+-----------+---------------
+  ≤ -2%                  |  11 |      -91.4% |    0% |    +2.26  |     -13103
+  -2% .. -1%             |  23 |      -77.4% |    0% |    +1.10  |      -8877
+  -1% .. -0.5%           |  32 |      -61.4% |    0% |    +0.31  |      -6587
+  -0.5% .. 0%            |  63 |      -34.2% |    0% |    -0.07  |      -3517
+  0% .. +0.5%            |  51 |       +8.7% |   65% |    -0.15  |       +665
+  +0.5% .. +1%           |  38 |      +61.5% |  100% |    -0.41  |      +6188
+  +1% .. +2%             |  24 |     +123.2% |  100% |    -0.68  |     +14797
+  ≥ +2%                  |  14 |     +242.1% |  100% |    -0.91  |     +32563
+
+==========================================================================
+📊 SENSEX — BTST model backtest (1 saal, 256 trading days)
+==========================================================================
+  Up days                         : 48.0%
+  BTST win rate (net charges)     : 41.0%
+  Avg 1-day option return         : +0.13%
+  Avg net P&L per lot             : +158 ₹  (lot 20)
+  Avg theta drag per day          : -13.26% of premium
+  Avg break-even move needed      : 128.3 pts (0.16%)
+  Avg VIX change overnight        : +0.01 pts
+  Greeks-approx error vs full BS  : 18.99% of premium (avg)
+  Best / worst day (net, per lot) : +43951 ₹ / -13032 ₹
+
+  Bucket (next-day move) |   n | avg opt ret | win%  | avg VIX Δ | avg net ₹/lot
+  -----------------------+-----+-------------+-------+-----------+---------------
+  ≤ -2%                  |   5 |      -84.6% |    0% |    +2.86  |     -11383
+  -2% .. -1%             |  29 |      -76.9% |    0% |    +1.29  |      -8316
+  -1% .. -0.5%           |  34 |      -60.4% |    0% |    +0.31  |      -5720
+  -0.5% .. 0%            |  65 |      -33.5% |    0% |    -0.03  |      -3072
+  0% .. +0.5%            |  52 |       +9.8% |   65% |    -0.17  |       +795
+  +0.5% .. +1%           |  39 |      +53.6% |  100% |    -0.53  |      +5101
+  +1% .. +2%             |  25 |     +100.7% |  100% |    -0.86  |     +11593
+  ≥ +2%                  |   7 |     +257.4% |  100% |    -0.80  |     +28953
+
+✅ Backtest done in 0.2s

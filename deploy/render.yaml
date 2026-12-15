@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: btst-premium-calculator
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python3 server.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.5
+      - key: UPSTOX_ANALYTICS_TOKEN
+        sync: false   # value Render dashboard me daalo (secret — repo me commit mat karo)

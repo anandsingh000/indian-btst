@@ -1,0 +1,97 @@
+📅 Trading dates: 261 (2025-11-25 → 2026-12-14)
+⬇️  bhavcopy ready: 522 files ok, 0 missing  (100s)
+
+==============================================================================
+📊 NIFTY — REAL-PRICE BTST BACKTEST (1 saal, 260 trades, lot 65)
+==============================================================================
+  Up days (spot)                    : 50.0%
+  BTST win rate (net of charges)    : 39.6%
+  Avg 1-day option return           : -2.77%
+  Avg net P&L per lot               : -349 ₹  (median -1,726)
+  Total net P&L (1 lot har trade)   : -90,758 ₹
+  Best / worst single trade         : +38,301 ₹ / -14,532 ₹
+  Avg premium paid (per unit)       : 177 ₹ | avg DTE at entry: 5.9 din
+  Avg |spot move| overnight         : 0.70%
+  Skipped: {'no_data': 0, 'no_contract_entry': 0, 'no_contract_exit': 0, 'cheap': 0}
+
+  Bucket (next-day spot move) |   n | avg option ret | win%  | avg net ₹/lot
+  ----------------------------+-----+----------------+-------+---------------
+  ≤ −2%                      |   6 |         -83.4% |    0% |     -12210
+  −2% .. −1%                 |  25 |         -76.2% |    0% |      -8068
+  −1% .. −0.5%               |  34 |         -53.7% |    0% |      -5938
+  −0.5% .. 0%                |  65 |         -34.7% |    0% |      -3545
+  0% .. +0.5%                |  56 |          +2.8% |   55% |       +113
+  +0.5% .. +1%               |  42 |         +44.1% |   95% |      +4129
+  +1% .. +2%                 |  27 |         +97.7% |  100% |     +11028
+  ≥ +2%                      |   5 |        +224.4% |  100% |     +27804
+
+  By DTE at entry             |   n | avg option ret | win%
+  ----------------------------+-----+----------------+------
+  DTE 2-3                    |   7 |         -61.6% |   14%
+  DTE 4-5                    | 102 |          +7.8% |   48%
+  DTE 6-8                    | 150 |          -7.2% |   35%
+  DTE 9+                     |   1 |         -12.3% |    0%
+
+==============================================================================
+📊 BANKNIFTY — REAL-PRICE BTST BACKTEST (1 saal, 260 trades, lot 30)
+==============================================================================
+  Up days (spot)                    : 49.6%
+  BTST win rate (net of charges)    : 42.7%
+  Avg 1-day option return           : +0.25%
+  Avg net P&L per lot               : +167 ₹  (median -1,452)
+  Total net P&L (1 lot har trade)   : +43,391 ₹
+  Best / worst single trade         : +56,817 ₹ / -21,588 ₹
+  Avg premium paid (per unit)       : 849 ₹ | avg DTE at entry: 18.1 din
+  Avg |spot move| overnight         : 0.82%
+  Skipped: {'no_data': 0, 'no_contract_entry': 0, 'no_contract_exit': 0, 'cheap': 0}
+
+  Bucket (next-day spot move) |   n | avg option ret | win%  | avg net ₹/lot
+  ----------------------------+-----+----------------+-------+---------------
+  ≤ −2%                      |  10 |         -65.2% |    0% |     -16611
+  −2% .. −1%                 |  24 |         -47.5% |    0% |     -10225
+  −1% .. −0.5%               |  32 |         -27.8% |    3% |      -6233
+  −0.5% .. 0%                |  63 |         -16.8% |    6% |      -3327
+  0% .. +0.5%                |  54 |          +2.3% |   56% |       +373
+  +0.5% .. +1%               |  38 |         +22.1% |   97% |      +4491
+  +1% .. +2%                 |  25 |         +55.7% |  100% |     +12188
+  ≥ +2%                      |  14 |        +103.7% |  100% |     +26318
+
+  By DTE at entry             |   n | avg option ret | win%
+  ----------------------------+-----+----------------+------
+  DTE 2-3                    |   2 |         -99.8% |    0%
+  DTE 4-5                    |  21 |         +16.6% |   43%
+  DTE 6-8                    |  33 |         -11.8% |   33%
+  DTE 9+                     | 204 |          +1.5% |   45%
+
+==============================================================================
+📊 SENSEX — REAL-PRICE BTST BACKTEST (1 saal, 259 trades, lot 20)
+==============================================================================
+  Up days (spot)                    : 47.5%
+  BTST win rate (net of charges)    : 40.5%
+  Avg 1-day option return           : -2.28%
+  Avg net P&L per lot               : -297 ₹  (median -2,071)
+  Total net P&L (1 lot har trade)   : -76,829 ₹
+  Best / worst single trade         : +44,323 ₹ / -17,201 ₹
+  Avg premium paid (per unit)       : 596 ₹ | avg DTE at entry: 5.3 din
+  Avg |spot move| overnight         : 0.71%
+  Skipped: {'no_data': 0, 'no_contract_entry': 0, 'no_contract_exit': 1, 'cheap': 0}
+
+  Bucket (next-day spot move) |   n | avg option ret | win%  | avg net ₹/lot
+  ----------------------------+-----+----------------+-------+---------------
+  ≤ −2%                      |   5 |         -75.2% |    0% |     -12331
+  −2% .. −1%                 |  29 |         -68.0% |    0% |      -8734
+  −1% .. −0.5%               |  33 |         -55.2% |    0% |      -5928
+  −0.5% .. 0%                |  66 |         -35.6% |    5% |      -3394
+  0% .. +0.5%                |  53 |          +2.5% |   57% |       +125
+  +0.5% .. +1%               |  40 |         +42.7% |   98% |      +4214
+  +1% .. +2%                 |  26 |         +98.3% |  100% |     +11127
+  ≥ +2%                      |   7 |        +218.2% |  100% |     +27611
+
+  By DTE at entry             |   n | avg option ret | win%
+  ----------------------------+-----+----------------+------
+  DTE 2-3                    |  96 |          -3.5% |   36%
+  DTE 4-5                    |   5 |         +36.8% |   60%
+  DTE 6-8                    | 154 |          -2.5% |   43%
+  DTE 9+                     |   4 |         -11.9% |   25%
+
+✅ done in 103.9s | trades CSV: /home/user/backtest/btst_real_trades.csv (779 rows)
