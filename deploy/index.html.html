@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>BTST Option Premium Calculator — NSE/BSE</title>
+<style>
+  :root{
+    --bg:#070d1a; --panel:#0e1730; --panel2:#111c38; --deep:#0a1226; --line:#1f2d52;
+    --txt:#e8eefc; --mut:#8ea0c4; --cy:#22d3ee; --gr:#34d399; --rd:#f87171;
+    --yl:#fbbf24; --vio:#a78bfa; --bl:#60a5fa;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1100px 520px at 75% -8%, #132350 0%, var(--bg) 58%) fixed, var(--bg);
+    color:var(--txt);
+    font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari","Noto Sans",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1060px;margin:0 auto;padding:18px 14px 70px}
+  /* ---------- header ---------- */
+  header.top{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+  h1{
+    margin:0;font-size:clamp(21px,3.4vw,30px);font-weight:900;letter-spacing:.2px;line-height:1.2;
+    background:linear-gradient(90deg,#22d3ee 0%,#a78bfa 55%,#f472b6 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .tagline{color:var(--mut);font-size:12.5px;margin-top:4px}
+  .resetBtn{
+    background:#0b1430;color:#9fb2d8;border:1px solid #2a3c66;border-radius:10px;
+    padding:8px 14px;font-size:13px;cursor:pointer;font-weight:600;
+  }
+  .resetBtn:hover{border-color:var(--cy);color:var(--cy)}
+  /* ---------- cards ---------- */
+  .card{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;
+    box-shadow:0 8px 28px rgba(0,0,0,.28);
+  }
+  .secHead{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+  .secNum{
+    width:26px;height:26px;border-radius:50%;flex:0 0 26px;display:grid;place-items:center;
+    background:linear-gradient(135deg,#0ea5e9,#7c3aed);color:#fff;font-weight:800;font-size:13px;
+  }
+  .secHead h2{margin:0;font-size:16px;font-weight:800;letter-spacing:.2px}
+  /* ---------- form ---------- */
+  .grid{display:grid;gap:12px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:760px){
+    .g3,.g4{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:470px){
+    .g2,.g3{grid-template-columns:1fr}
+    .g4{grid-template-columns:1fr 1fr}
+  }
+  label.lbl{display:block;font-size:11.5px;font-weight:700;color:var(--mut);letter-spacing:.4px;margin-bottom:6px;text-transform:uppercase}
+  .hint{font-size:11.5px;color:#7590bd;margin-top:5px;line-height:1.4}
+  input[type=number],input[type=date]{
+    width:100%;background:var(--deep);border:1px solid #263a66;border-radius:10px;
+    color:var(--txt);padding:10px 12px;font-size:16px;font-weight:700;
+    font-variant-numeric:tabular-nums;outline:none;min-height:44px;
+  }
+  input:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+  input[type=number]::-webkit-outer-spin-button,
+  input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  .stepRow{display:flex;gap:8px}
+  .stepRow input{flex:1;min-width:0}
+  .stepBtn{
+    flex:0 0 42px;min-height:44px;border-radius:10px;border:1px solid #2a3c66;background:#0b1430;
+    color:#b9c7e6;font-size:18px;font-weight:800;cursor:pointer;
+  }
+  .stepBtn:hover{border-color:var(--cy);color:var(--cy)}
+  .stepBtn.sm{flex:0 0 auto;padding:0 12px;font-size:12.5px;font-weight:700}
+  /* chips / segmented */
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{
+    padding:7px 12px;border-radius:999px;border:1px solid #2a3c66;background:#0b1430;
+    color:#b9c7e6;cursor:pointer;font-size:12.5px;font-weight:600;line-height:1.2;
+  }
+  .chip small{display:block;font-size:10px;color:#7590bd;font-weight:600}
+  .chip:hover{border-color:var(--cy)}
+  .chip.on{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04263a;border-color:transparent}
+  .chip.on small{color:#0b4a5e}
+  .seg{display:flex;background:var(--deep);border:1px solid #263a66;border-radius:10px;padding:3px;gap:3px}
+  .seg button{
+    flex:1;border:0;background:transparent;color:#9fb2d8;padding:9px 6px;border-radius:8px;
+    font-size:14px;font-weight:800;cursor:pointer;min-height:38px;
+  }
+  .seg button.on{background:#1b2c58;color:#fff}
+  .seg button.on.ceOn{background:linear-gradient(135deg,#15803d,#22c55e);color:#fff}
+  .seg button.on.peOn{background:linear-gradient(135deg,#b91c1c,#ef4444);color:#fff}
+  /* ---------- greeks tiles ---------- */
+  .gkGrid{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+  @media(max-width:760px){.gkGrid{grid-template-columns:1fr 1fr}}
+  @media(max-width:420px){.gkGrid{grid-template-columns:1fr 1fr}}
+  .gk{background:var(--deep);border:1px solid #223258;border-radius:12px;padding:10px 12px;min-height:78px}
+  .gk .t{font-size:10.5px;font-weight:800;color:var(--mut);letter-spacing:.5px;text-transform:uppercase}
+  .gk .v{font-size:19px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums;line-height:1.25}
+  .gk .s{font-size:11px;color:#7590bd;margin-top:3px;line-height:1.35}
+  .gk.hero{border-color:#1d4e6b;background:linear-gradient(180deg,#0d2138,#0a1830)}
+  .gk.hero .v{font-size:24px;color:var(--cy)}
+  /* ---------- result cards ---------- */
+  .resWrap{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+  @media(max-width:760px){.resWrap{grid-template-columns:1fr}}
+  .rcard{border-radius:16px;padding:16px;border:1px solid;position:relative;overflow:hidden}
+  .rcard.up{border-color:#1e5f43;background:linear-gradient(180deg,rgba(52,211,153,.12),rgba(14,23,48,.55) 55%)}
+  .rcard.dn{border-color:#6b2230;background:linear-gradient(180deg,rgba(248,113,113,.12),rgba(14,23,48,.55) 55%)}
+  .rc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .rc-tag{font-size:12px;font-weight:900;letter-spacing:.6px;padding:4px 10px;border-radius:999px}
+  .rcard.up .rc-tag{background:rgba(52,211,153,.18);color:var(--gr)}
+  .rcard.dn .rc-tag{background:rgba(248,113,113,.18);color:var(--rd)}
+  .rc-sub{font-size:12.5px;color:var(--mut);font-weight:600}
+  .rc-big{font-size:clamp(28px,5vw,38px);font-weight:900;margin-top:10px;font-variant-numeric:tabular-nums;line-height:1.1}
+  .rc-cap{font-size:12.5px;color:var(--mut);margin-top:2px}
+  .rc-pnl{margin-top:10px;font-size:21px;font-weight:900;font-variant-numeric:tabular-nums}
+  .rc-pnl small{font-size:12px;font-weight:600;color:var(--mut);margin-left:6px}
+  .rc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .dc{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid #23335c;font-variant-numeric:tabular-nums}
+  .dc.pos{color:var(--gr);border-color:#1e5f43}
+  .dc.neg{color:var(--rd);border-color:#6b2230}
+  .dc.mut{color:var(--mut)}
+  .rc-note{font-size:11.5px;color:#7590bd;margin-top:8px}
+  .pos{color:var(--gr)} .neg{color:var(--rd)} .mut{color:var(--mut)}
+  .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:900}
+  .badge.win{background:rgba(52,211,153,.18);color:var(--gr)}
+  .badge.lose{background:rgba(248,113,113,.18);color:var(--rd)}
+  /* ---------- break even / info strips ---------- */
+  .be-line{font-size:15.5px;font-weight:700;line-height:1.6}
+  .be-line b{font-size:19px;font-variant-numeric:tabular-nums}
+  .be-sub{font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.6}
+  .be-chg{font-size:11.5px;color:#7590bd;margin-top:6px;line-height:1.6}
+  .warn{
+    background:#3b2f0b;border:1px solid #a16207;color:#fde68a;border-radius:12px;
+    padding:10px 13px;font-size:13px;margin-bottom:12px;line-height:1.5;font-weight:600;
+  }
+  .infoBanner{
+    background:#0d1e3d;border:1px solid #1d3a66;color:#a9c1e8;border-radius:12px;
+    padding:9px 12px;font-size:12px;margin-bottom:12px;line-height:1.5;
+  }
+  /* ---------- table ---------- */
+  .tableWrap{overflow-x:auto;border-radius:12px;border:1px solid #223258}
+  table.scn{width:100%;border-collapse:collapse;font-size:13px;min-width:560px;font-variant-numeric:tabular-nums}
+  table.scn th{
+    background:#0c1830;color:var(--mut);font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;
+    padding:9px 10px;text-align:right;font-weight:800;position:sticky;top:0;white-space:nowrap;
+  }
+  table.scn th:first-child{text-align:left}
+  table.scn td{padding:8px 10px;text-align:right;border-top:1px solid #182748;white-space:nowrap}
+  table.scn td:first-child{text-align:left;font-weight:800}
+  table.scn tr.upRow{background:rgba(52,211,153,.12)}
+  table.scn tr.dnRow{background:rgba(248,113,113,.12)}
+  /* ---------- details / notes ---------- */
+  details{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:12px;overflow:hidden}
+  summary{padding:13px 16px;cursor:pointer;font-weight:800;font-size:14px;color:#bcd0f2;list-style:none;display:flex;align-items:center;gap:8px}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"▸";color:var(--cy);transition:transform .15s}
+  details[open] summary::before{transform:rotate(90deg)}
+  .detBody{padding:2px 16px 14px;font-size:13px;color:#afc0de;line-height:1.65}
+  .detBody b{color:#dbe6fa}
+  .detBody .kv{margin:6px 0}
+  .copyBtn{
+    background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04263a;border:0;border-radius:10px;
+    padding:10px 16px;font-size:13.5px;font-weight:900;cursor:pointer;min-height:42px;
+  }
+  .copyBtn:hover{filter:brightness(1.1)}
+  #copyMsg{font-size:12.5px;color:var(--gr);margin-left:10px;font-weight:700;opacity:0;transition:opacity .25s}
+  /* ---------- live data strip ---------- */
+  .liveStrip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+  .liveBtn{
+    background:linear-gradient(135deg,#059669,#34d399);color:#03261a;border:0;border-radius:10px;
+    padding:9px 14px;font-size:13.5px;font-weight:900;cursor:pointer;min-height:40px;letter-spacing:.2px;
+  }
+  .liveBtn:hover{filter:brightness(1.08)}
+  .liveBtn:disabled{opacity:.6;cursor:wait}
+  .liveRefresh{
+    background:#0b1430;color:#9fb2d8;border:1px solid #2a3c66;border-radius:10px;
+    padding:0 12px;min-height:40px;font-size:16px;cursor:pointer;font-weight:700;
+  }
+  .liveRefresh:hover{border-color:var(--cy);color:var(--cy)}
+  .liveStatus{font-size:12.5px;color:var(--mut);font-weight:600;line-height:1.45}
+  .liveDot{width:8px;height:8px;border-radius:50%;background:#34d399;display:inline-block;margin-right:6px;vertical-align:1px;animation:lpulse 1.6s infinite}
+  .liveDot.off{background:#64748b;animation:none}
+  .liveDot.wait{background:#fbbf24;animation:lpulse .9s infinite}
+  @keyframes lpulse{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}
+  .chip.smc{padding:5px 9px;font-size:12px}
+  .chip.smc small{font-size:9.5px}
+  footer{margin-top:18px;font-size:11.5px;color:#5c7099;line-height:1.6;text-align:center}
+  .kvDot{display:flex;gap:14px;flex-wrap:wrap}
+  .kvDot span b{color:#dbe6fa}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <h1>📊 BTST Option Premium Calculator</h1>
+      <div class="tagline">NSE / BSE Index Options · aaj entry → kal exit · Premium, Theta, Vega, Delta, Gamma sab auto · Black‑Scholes based</div>
+    </div>
+    <button class="resetBtn" id="resetBtn">↺ Defaults bharo</button>
+  </header>
+
+  <!-- STEP 1 : TRADE SETUP -->
+  <section class="card">
+    <div class="secHead"><span class="secNum">1</span><h2>Trade Setup — Aaj ki Entry</h2></div>
+
+    <div class="liveStrip">
+      <button class="liveBtn" id="btnLive">⚡ Live Data — auto bharo</button>
+      <button class="liveRefresh" id="btnLiveRefresh" style="display:none" title="Refresh">↻</button>
+      <span class="liveStatus" id="liveStatus"><span class="liveDot off"></span>Live data ke liye ⚡ button dabao — spot, premium, IV auto</span>
+    </div>
+
+    <div class="grid g3" style="margin-bottom:12px">
+      <div>
+        <label class="lbl">Index (Lot size auto)</label>
+        <div class="chips" id="idxChips">
+          <button class="chip on" data-idx="NIFTY">NIFTY 50<small>Lot 65 · Weekly</small></button>
+          <button class="chip" data-idx="BANKNIFTY">BANK NIFTY<small>Lot 30 · Monthly</small></button>
+          <button class="chip" data-idx="SENSEX">SENSEX<small>Lot 20 · Weekly</small></button>
+        </div>
+      </div>
+      <div>
+        <label class="lbl">Expiry chuno</label>
+        <div class="chips" id="expChips" style="margin-bottom:8px"></div>
+        <input type="date" id="expDate" aria-label="Expiry date">
+        <div class="hint" id="dte">—</div>
+      </div>
+      <div>
+        <label class="lbl">Spot — aaj market kahan hai</label>
+        <input type="number" id="spot" step="0.05" inputmode="decimal">
+        <div class="hint" id="spotHint">Default = 14 Dec 2026 close · live price khud bharo</div>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-bottom:12px">
+      <div>
+        <label class="lbl">Option Type</label>
+        <div class="seg" id="segType">
+          <button data-type="CE" class="on ceOn">CE — Call</button>
+          <button data-type="PE">PE — Put</button>
+        </div>
+      </div>
+      <div>
+        <label class="lbl">Strike — Entry Point (K)</label>
+        <div class="stepRow">
+          <button class="stepBtn" id="btnStrikeMinus" aria-label="strike ghatao">−</button>
+          <input type="number" id="strike" step="any" inputmode="decimal">
+          <button class="stepBtn" id="btnStrikePlus" aria-label="strike badhao">+</button>
+          <button class="stepBtn sm" id="btnStrikeATM">ATM</button>
+        </div>
+        <div class="chips" id="strikeChips" style="margin-top:8px;display:none"></div>
+      </div>
+      <div>
+        <label class="lbl">Premium kaise nikaalein?</label>
+        <div class="seg" id="segMode">
+          <button data-mode="iv" class="on">IV daalo → Premium auto</button>
+          <button data-mode="mkt">Market Premium daalo</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-bottom:14px">
+      <div id="wrapIV">
+        <label class="lbl">IV aaj (%) — India VIX ≈ 14.9</label>
+        <input type="number" id="iv" step="0.1" inputmode="decimal">
+        <div class="hint">VIX ke aas‑paas weekly ATM IV rehta hai; event se pehle ooncha ho sakta hai</div>
+      </div>
+      <div id="wrapMkt" style="display:none">
+        <label class="lbl">Market Premium (₹ / unit)</label>
+        <input type="number" id="mktPrem" step="0.05" inputmode="decimal">
+        <div class="hint">Option chain me dikh raha LTP daalo → hum IV nikaal lenge</div>
+      </div>
+      <div>
+        <label class="lbl">Chuni hui expiry tak</label>
+        <div class="gk" style="min-height:44px;padding:10px 12px">
+          <div class="v" id="dteBig" style="font-size:18px">—</div>
+        </div>
+      </div>
+      <div>
+        <div class="infoBanner" id="expHint" style="margin:0">NIFTY: har Mangalwar (Tue) · SENSEX: har Guruwar (Thu) · BANK NIFTY: monthly (last Tuesday) · holiday par pichhla trading din</div>
+      </div>
+    </div>
+
+    <div class="infoBanner" style="margin-bottom:10px">
+      <b>📊 Greeks aur Premium — AUTO kaise aata hai?</b><br>
+      <b>⚡ Live Data</b> dabao → live option chain (Upstox / Groww) se <b>spot, premium (LTP), IV, Greeks (Delta/Gamma/Theta/Vega)</b> aur expiry list sab <b>auto bhar</b> jate hain. Net ya server band ho to manual mode me IV/LTP khud daal sakte ho — dono kaam karta hai.
+    </div>
+    <label class="lbl" style="margin-bottom:8px">Aaj ki Entry par Greeks (auto‑calculated)</label>
+    <div class="gkGrid" id="greeksGrid"></div>
+    <div class="hint" id="liveGreeksNote" style="margin-top:8px"></div>
+  </section>
+
+  <!-- STEP 2 : BTST SCENARIO -->
+  <section class="card">
+    <div class="secHead"><span class="secNum">2</span><h2>BTST Scenario — kal market kahan khulega?</h2></div>
+
+    <div class="grid g2" style="margin-bottom:12px">
+      <div>
+        <label class="lbl">🔼 Upside level (kal ka spot)</label>
+        <input type="number" id="upLevel" step="0.05" inputmode="decimal">
+        <div class="chips" id="upChips" style="margin-top:8px">
+          <button class="chip" data-pct="0.5">+0.5%</button>
+          <button class="chip on" data-pct="1">+1%</button>
+          <button class="chip" data-pct="1.5">+1.5%</button>
+          <button class="chip" data-pct="2">+2%</button>
+          <button class="chip" data-pct="3">+3%</button>
+        </div>
+      </div>
+      <div>
+        <label class="lbl">🔽 Downside level (kal ka spot)</label>
+        <input type="number" id="dnLevel" step="0.05" inputmode="decimal">
+        <div class="chips" id="dnChips" style="margin-top:8px">
+          <button class="chip" data-pct="-0.5">−0.5%</button>
+          <button class="chip on" data-pct="-1">−1%</button>
+          <button class="chip" data-pct="-1.5">−1.5%</button>
+          <button class="chip" data-pct="-2">−2%</button>
+          <button class="chip" data-pct="-3">−3%</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-bottom:4px">
+      <div>
+        <label class="lbl">Kitne din baad bechoge? (BTST = 1)</label>
+        <input type="number" id="days" step="0.5" min="0.1" inputmode="decimal" value="1">
+      </div>
+      <div>
+        <label class="lbl">Us din IV me badlaav (%)</label>
+        <input type="number" id="ivChg" step="0.5" inputmode="decimal" value="0">
+        <div class="chips" id="ivChgChips" style="margin-top:8px">
+          <button class="chip on" data-chg="0">0% (same)</button>
+          <button class="chip" data-chg="-5">−5%</button>
+          <button class="chip" data-chg="-10">−10% crush</button>
+          <button class="chip" data-chg="5">+5%</button>
+          <button class="chip" data-chg="10">+10%</button>
+        </div>
+      </div>
+      <div>
+        <label class="lbl">Charges</label>
+        <div class="seg" style="align-items:center">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#b9c7e6;padding:6px 8px;cursor:pointer;width:100%">
+            <input type="checkbox" id="chgOn" checked style="width:18px;height:18px;accent-color:#22d3ee;min-height:0">
+            STT, GST, brokerage jodo
+          </label>
+        </div>
+        <div class="hint">Gap‑up ke baad IV aksar girta hai (IV crush) → premium kam mil sakta hai</div>
+      </div>
+    </div>
+
+    <details style="margin-top:12px;margin-bottom:0">
+      <summary>⚙️ Advanced settings (interest rate, brokerage)</summary>
+      <div class="detBody">
+        <div class="grid g2" style="margin-top:8px">
+          <div>
+            <label class="lbl">Interest rate r (%) — default 6.5</label>
+            <input type="number" id="rate" step="0.1" inputmode="decimal" value="6.5">
+            <div class="hint">RBI repo 6.00% (Dec 2026) + spread</div>
+          </div>
+          <div>
+            <label class="lbl">Brokerage ₹ / order — default 20</label>
+            <input type="number" id="brok" step="1" inputmode="decimal" value="20">
+            <div class="hint">2 orders (buy + sell) maane jaate hain</div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- STEP 3 : RESULTS -->
+  <section class="card" style="padding-bottom:18px">
+    <div class="secHead"><span class="secNum">3</span><h2>Result — kal tera Entry Premium kya hoga?</h2></div>
+
+    <div id="warnBox"></div>
+
+    <div class="resWrap" style="margin-bottom:14px">
+      <div id="resUp"></div>
+      <div id="resDn"></div>
+    </div>
+
+    <div class="card" style="background:var(--deep);margin-bottom:14px" id="beCard"></div>
+
+    <label class="lbl" style="margin-bottom:8px">Poora Scenario Table — spot move → kal ka premium → P&L (per lot)</label>
+    <div class="tableWrap">
+      <table class="scn">
+        <thead>
+          <tr>
+            <th>Market move</th>
+            <th>Kal ka spot</th>
+            <th>Kal ka premium</th>
+            <th>Premium Δ</th>
+            <th>Net P&L / lot</th>
+          </tr>
+        </thead>
+        <tbody id="tblBody"></tbody>
+      </table>
+    </div>
+    <div class="hint" style="margin-top:8px">Hari row = tera upside scenario · Laal row = tera downside scenario · P&L me charges shamil</div>
+
+    <div style="margin-top:16px;display:flex;align-items:center;flex-wrap:wrap;gap:8px">
+      <button class="copyBtn" id="copyBtn">📋 Result copy karo (WhatsApp par bhejne ke liye)</button>
+      <span id="copyMsg">✓ Copy ho gaya!</span>
+    </div>
+  </section>
+
+  <!-- GUIDE / NOTES -->
+  <details>
+    <summary>📖 BTST me premium ko ye 4 cheezein hilati hain (chhota guide)</summary>
+    <div class="detBody">
+      <div class="kv"><b>Delta</b> — spot 1 point hile to premium kitna hilega. 0.47 delta ka matlab: NIFTY +100 pts → premium lagbhag +₹47 (per unit).</div>
+      <div class="kv"><b>Gamma</b> — delta ka acceleration. Bada move ho to premium aur tezi se badhta/ghat‑ta hai (option buyer ka dost, bade move me).</div>
+      <div class="kv"><b>Theta</b> — samay beetne par roz ka decay. Option buyer ka sabse bada dushman. Expiry jitni paas, theta utni tez — isliye BTST me expiry‑eve par khareedna sabse risky hai.</div>
+      <div class="kv"><b>Vega</b> — IV +1% ho to premium me badlaav. Gap‑up ke baad aksar IV crush hota hai, jisse premium umeed se kam milta hai.</div>
+      <div class="kv"><b>BTST = Buy Today, Sell Tomorrow</b> — aaj option khareedo, kal becho. Overnight gap + theta + IV, teeno ka asar ek saath padta hai.</div>
+      <div class="kv"><b>Model</b> — Black‑Scholes pricing, European exercise (Indian index options cash‑settled European hain), dividend yield 0 maani gayi, r = 6.5% default (RBI repo 6.00% + spread, Dec 2026).</div>
+      <div class="kv"><b>Yaad rakho</b> — Actual market premium IV skew (put ka IV aksar call se ooncha), liquidity aur bid‑ask spread ki wajah se model se thoda alag aa sakta hai. Put khareed rahe ho to IV thoda zyada rakhkar dekho.</div>
+    </div>
+  </details>
+
+  <details>
+    <summary>🧾 Charges kaise lagaye gaye hain (approx)</summary>
+    <div class="detBody">
+      <div class="kv"><b>Brokerage:</b> ₹20 × 2 orders (buy + sell), editable</div>
+      <div class="kv"><b>STT:</b> sell side premium ka 0.1% (options sale)</div>
+      <div class="kv"><b>Exchange txn:</b> premium ka ~0.035% (buy + sell dono)</div>
+      <div class="kv"><b>SEBI fee:</b> 0.0001% (₹10 / crore) dono sides</div>
+      <div class="kv"><b>Stamp duty:</b> buy premium ka 0.003%</div>
+      <div class="kv"><b>GST:</b> (brokerage + txn + SEBI) par 18%</div>
+      <div class="kv">Ye rates approx hain — apne broker ke tariff se milaan kar lena.</div>
+    </div>
+  </details>
+
+  <footer>
+    ⚠️ Ye sirf educational calculator hai, investment advice nahi. Premium Black‑Scholes model se estimate hota hai — actual fill IV, skew, liquidity aur spread par depend karta hai. F&O me poonji ka nuksan sambhav hai. SEBI registered advisor se salah lein.
+  </footer>
+</div>
+
+<script>
+/* =====================================================================
+   MATH CORE (Black-Scholes, European, q = 0)
+   ===================================================================== */
+/*__MATH_START__*/
+var SQRT2PI = Math.sqrt(2 * Math.PI);
+function npdf(x){ return Math.exp(-0.5 * x * x) / SQRT2PI; }
+function ncdf(x){ // Abramowitz-Stegun, error < 1e-7
+  var t = 1 / (1 + 0.2316419 * Math.abs(x));
+  var d = npdf(x);
+  var p = d * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return x >= 0 ? 1 - p : p;
+}
+function bsAll(S, K, T, r, sig, type){
+  var isCE = (type === 'CE');
+  var intrinsic = isCE ? Math.max(S - K, 0) : Math.max(K - S, 0);
+  if (!(T > 1e-9) || !(sig > 1e-9)) {
+    return { price: intrinsic, delta: isCE ? (S > K ? 1 : 0) : (S < K ? -1 : 0), gamma: 0, theta: 0, vega: 0, rho: 0 };
+  }
+  var sqT = Math.sqrt(T), st = sig * sqT;
+  var d1 = (Math.log(S / K) + (r + 0.5 * sig * sig) * T) / st;
+  var d2 = d1 - st;
+  var e = Math.exp(-r * T);
+  var nd1 = ncdf(d1), nd2 = ncdf(d2), pd1 = npdf(d1);
+  var price, delta, theta, rho;
+  if (isCE) {
+    price = S * nd1 - K * e * nd2;
+    delta = nd1;
+    theta = -(S * pd1 * sig) / (2 * sqT) - r * K * e * nd2;
+    rho   = K * T * e * nd2;
+  } else {
+    var nmd1 = 1 - nd1, nmd2 = 1 - nd2;
+    price = K * e * nmd2 - S * nmd1;
+    delta = nd1 - 1;
+    theta = -(S * pd1 * sig) / (2 * sqT) + r * K * e * nmd2;
+    rho   = -K * T * e * nmd2;
+  }
+  if (price < intrinsic) price = intrinsic; // parity safety
+  var gamma = pd1 / (S * st);
+  var vega  = S * pd1 * sqT;
+  return { price: price, delta: delta, gamma: gamma, theta: theta, vega: vega, rho: rho };
+}
+function impliedVol(mktPrem, S, K, T, r, type){
+  var intrinsic = (type === 'CE') ? Math.max(S - K, 0) : Math.max(K - S, 0);
+  if (!(mktPrem > intrinsic + 0.01) || !(T > 1e-9)) return NaN;
+  var lo = 0.005, hi = 5.0;
+  for (var i = 0; i < 100; i++){
+    var mid = (lo + hi) / 2;
+    var p = bsAll(S, K, T, r, mid, type).price;
+    if (p > mktPrem) hi = mid; else lo = mid;
+  }
+  return (lo + hi) / 2;
+}
+function calcCharges(buyP, sellP, L, cfg){
+  if (!cfg.on) return { total: 0, brok: 0, stt: 0, txn: 0, sebi: 0, stamp: 0, gst: 0 };
+  var brok  = cfg.brok * 2;
+  var stt   = 0.001    * sellP * L;
+  var txn   = 0.00035  * (buyP + sellP) * L;
+  var sebi  = 0.000001 * (buyP + sellP) * L;
+  var stamp = 0.00003  * buyP * L;
+  var gst   = 0.18 * (brok + txn + sebi);
+  var total = brok + stt + txn + sebi + stamp + gst;
+  return { total: total, brok: brok, stt: stt, txn: txn, sebi: sebi, stamp: stamp, gst: gst };
+}
+/*__MATH_END__*/
+
+/* =====================================================================
+   APP
+   ===================================================================== */
+var $ = function(id){ return document.getElementById(id); };
+var MSY = 365 * 24 * 3600 * 1000;
+var MIN_T = 1 / 8760; // 1 hour in years
+
+var IDX = {
+  NIFTY:     { name: 'NIFTY 50',   lot: 65, step: 50,  weekly: 2, monthlyOnly: false, spot: 25931.50, iv: 14.8, close: '14 Dec 2026 close' },
+  BANKNIFTY: { name: 'BANK NIFTY', lot: 30, step: 100, weekly: 2, monthlyOnly: true,  spot: 64391.65, iv: 15.2, close: '14 Dec 2026 close' },
+  SENSEX:    { name: 'SENSEX',     lot: 20, step: 100, weekly: 4, monthlyOnly: false, spot: 84602.55, iv: 14.8, close: '14 Dec 2026 close' }
+};
+var state = { idx: 'NIFTY', type: 'CE', mode: 'iv', expiryMs: 0, expList: [], upPct: 1, dnPct: -1 };
+var lastCalc = null;
+
+/* ---------- helpers ---------- */
+function nf(v, fb){ var x = parseFloat(v); return isFinite(x) ? x : fb; }
+function fmtN(n, d){
+  if (d === undefined) d = 2;
+  if (!isFinite(n)) return '—';
+  return n.toLocaleString('en-IN', { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+function fmtR(n, d){ // signed rupee
+  if (d === undefined) d = 2;
+  if (!isFinite(n)) return '—';
+  var neg = n < 0;
+  return (neg ? '−₹' : '+₹') + fmtN(Math.abs(n), d);
+}
+function fmtRs(n, d){ // unsigned rupee
+  if (d === undefined) d = 2;
+  if (!isFinite(n)) return '—';
+  return '₹' + fmtN(n, d);
+}
+function signCls(n, eps){ eps = eps || 0.005; return n > eps ? 'pos' : (n < -eps ? 'neg' : 'mut'); }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+
+/* ---------- dates (IST) ---------- */
+function at1530(y, m0, d){ return Date.UTC(y, m0, d, 10, 0, 0); } // 15:30 IST = 10:00 UTC
+function toDateInput(ms){
+  var d = new Date(ms + 19800000); // +5:30
+  return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+}
+function lastWeekdayOfMonth(y, m0, wd){
+  var d = new Date(y, m0 + 1, 0).getDate();
+  while (new Date(y, m0, d).getDay() !== wd) d--;
+  return d;
+}
+function genWeekly(wd, count){
+  var out = [], now = new Date();
+  var dt = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  for (var i = 0; i < 600 && out.length < count; i++){
+    if (dt.getDay() === wd){
+      out.push({ ms: at1530(dt.getFullYear(), dt.getMonth(), dt.getDate()), y: dt.getFullYear(), m: dt.getMonth(), d: dt.getDate() });
+    }
+    dt = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + 1);
+  }
+  return out;
+}
+function genMonthly(wd, count){
+  var out = [], now = new Date();
+  var y = now.getFullYear(), m = now.getMonth();
+  for (var i = 0; i < 24 && out.length < count; i++){
+    var d = lastWeekdayOfMonth(y, m, wd);
+    out.push({ ms: at1530(y, m, d), y: y, m: m, d: d });
+    m++; if (m > 11){ m = 0; y++; }
+  }
+  return out;
+}
+var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function buildExpiries(){
+  var c = IDX[state.idx];
+  var raw = c.monthlyOnly ? genMonthly(c.weekly, 4) : genWeekly(c.weekly, 6);
+  var nowMs = Date.now();
+  var list = raw.filter(function(e){ return e.ms > nowMs + 10 * 60000; });
+  if (!list.length) list = raw;
+  state.expList = list;
+  var def = null;
+  for (var i = 0; i < list.length; i++){ if (list[i].ms - nowMs > 1.2 * 86400000){ def = list[i]; break; } }
+  if (!def) def = list[0];
+  state.expiryMs = def.ms;
+  renderExpChips();
+  $('expDate').value = toDateInput(state.expiryMs);
+}
+function renderExpChips(){
+  var c = IDX[state.idx], box = $('expChips');
+  var html = '';
+  var nowMs = Date.now();
+  for (var i = 0; i < state.expList.length; i++){
+    var e = state.expList[i];
+    var dte = (e.ms - nowMs) / 86400000;
+    var isLast = lastWeekdayOfMonth(e.y, e.m, c.weekly) === e.d;
+    var tag = c.monthlyOnly || isLast ? ' · Monthly' : (dte < 1 ? ' · Aaj!' : '');
+    var on = (e.ms === state.expiryMs) ? ' on' : '';
+    html += '<button class="chip' + on + '" data-ms="' + e.ms + '">' + e.d + ' ' + MON[e.m] +
+            '<small>' + DOW[new Date(e.ms + 19800000).getUTCDay()] + ' · ' + dte.toFixed(1) + 'd' + tag + '</small></button>';
+  }
+  box.innerHTML = html;
+}
+
+/* ---------- index switch ---------- */
+function setIndex(key){
+  state.idx = key;
+  var c = IDX[key];
+  var chips = document.querySelectorAll('#idxChips .chip');
+  for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i].dataset.idx === key);
+  $('spot').value = c.spot;
+  $('strike').value = Math.round(c.spot / c.step) * c.step;
+  $('iv').value = c.iv;
+  $('spotHint').textContent = 'Default = ' + c.close + ' · live price khud bharo';
+  $('expHint').textContent = key === 'BANKNIFTY'
+    ? 'BANK NIFTY me ab sirf monthly expiry hoti hai (last Tuesday) · holiday par pichhla trading din'
+    : 'NIFTY: har Tuesday · SENSEX: har Thursday · holiday par pichhla trading din';
+  buildExpiries();
+  syncLevels();
+  calc();
+  if (!liveIsFile()) fetchLive({ silent: true, noExpiry: true });
+}
+
+/* ---------- scenario level sync ---------- */
+function syncLevels(){
+  var S = nf($('spot').value, IDX[state.idx].spot);
+  $('upLevel').value = (S * (1 + state.upPct / 100)).toFixed(2);
+  $('dnLevel').value = (S * (1 + state.dnPct / 100)).toFixed(2);
+  markPctChips();
+}
+function markPctChips(){
+  var up = document.querySelectorAll('#upChips .chip');
+  for (var i = 0; i < up.length; i++) up[i].classList.toggle('on', parseFloat(up[i].dataset.pct) === state.upPct);
+  var dn = document.querySelectorAll('#dnChips .chip');
+  for (var i = 0; i < dn.length; i++) dn[i].classList.toggle('on', parseFloat(dn[i].dataset.pct) === state.dnPct);
+}
+
+/* ---------- main calc ---------- */
+function calc(){
+  var cfg = IDX[state.idx];
+  var L = cfg.lot;
+  var S = nf($('spot').value, cfg.spot);
+  var K = nf($('strike').value, Math.round(cfg.spot / cfg.step) * cfg.step);
+  var r = nf($('rate').value, 6.5) / 100;
+  var type = state.type;
+  var nowMs = Date.now();
+  var expMs = state.expiryMs || nowMs + 7 * 86400000;
+  var T1raw = (expMs - nowMs) / MSY;
+  var T1 = Math.max(T1raw, MIN_T);
+
+  var sigma, p0, ivUsed = null;
+  if (state.mode === 'iv'){
+    sigma = Math.max(nf($('iv').value, cfg.iv), 0.1) / 100;
+    p0 = bsAll(S, K, T1, r, sigma, type).price;
+  } else {
+    p0 = Math.max(nf($('mktPrem').value, 0), 0);
+    var iv = impliedVol(p0, S, K, T1, r, type);
+    if (isFinite(iv)){ sigma = iv; ivUsed = iv * 100; }
+    else { sigma = 0.15; ivUsed = NaN; }
+  }
+  var g0 = bsAll(S, K, T1, r, sigma, type);
+  if (state.mode === 'iv') p0 = g0.price;
+
+  var days = Math.max(nf($('days').value, 1), 0.05);
+  var ivChg = nf($('ivChg').value, 0);
+  var chgCfg = { on: $('chgOn').checked, brok: Math.max(nf($('brok').value, 20), 0) };
+  var sig1 = Math.max(sigma * (1 + ivChg / 100), 0.005);
+  var T2raw = T1 - days / 365;
+  var expired = T2raw <= 1e-6;
+  var T2 = Math.max(T2raw, 1e-6);
+  var dte = (expMs - nowMs) / 86400000;
+
+  /* --- warnings --- */
+  var warn = '';
+  if (T1raw <= 0) warn += '⚠️ Chuni hui expiry beet chuki hai — nayi expiry chuno.<br>';
+  else if (dte < 1) warn += '⚠️ Expiry aaj/kal hai — theta bahut tez kaatega, expiry wale din BTST possible nahi (3:30 PM par expire). Next expiry chunna behtar hai.<br>';
+  if (state.mode === 'mkt' && p0 <= (type === 'CE' ? Math.max(S - K, 0) : Math.max(K - S, 0)) + 0.01) warn += '⚠️ Premium intrinsic value se kam/barabar hai — ye market price nahi ho sakta. Premium theek se daalo.<br>';
+  $('warnBox').innerHTML = warn ? '<div class="warn">' + warn + '</div>' : '';
+
+  /* --- DTE display --- */
+  $('dte').textContent = 'Expiry tak: ' + (dte > 0 ? dte.toFixed(2) + ' din' : 'expired');
+  $('dteBig').textContent = dte > 0 ? dte.toFixed(2) + ' din' : 'Expired';
+
+  /* --- today's greeks --- */
+  var thetaDay = g0.theta / 365;       // per unit, per day
+  var vega1 = g0.vega * 0.01;          // per unit, per +1 IV pt
+  var lotCost = p0 * L;
+  var beExp = type === 'CE' ? K + p0 : K - p0;
+  var ivNote = state.mode === 'iv'
+    ? 'IV ' + fmtN(sigma * 100, 1) + '% se auto'
+    : (isFinite(ivUsed) ? 'Market price → implied IV ' + fmtN(ivUsed, 1) + '%' : 'IV nikaala nahi ja saka');
+
+  var tiles =
+    '<div class="gk hero"><div class="t">Premium aaj · ₹/unit</div><div class="v">' + fmtRs(p0) + '</div>' +
+      '<div class="s">1 lot (' + L + ') = ' + fmtRs(lotCost, 0) + ' · ' + ivNote + '</div></div>' +
+
+    '<div class="gk"><div class="t">Delta</div><div class="v">' + g0.delta.toFixed(3) + '</div>' +
+      '<div class="s">spot +100 pts → premium ' + (g0.delta >= 0 ? '+' : '') + fmtRs(g0.delta * 100, 2) + ' /unit</div></div>' +
+
+    '<div class="gk"><div class="t">Gamma</div><div class="v">' + g0.gamma.toFixed(5) + '</div>' +
+      '<div class="s">+100 pts move par delta ' + (g0.gamma * 100 >= 0 ? '+' : '') + (g0.gamma * 100).toFixed(3) + ' badlega</div></div>' +
+
+    '<div class="gk"><div class="t">Theta (₹/din)</div><div class="v neg">' + fmtR(thetaDay) + '</div>' +
+      '<div class="s">1 lot: ' + fmtR(thetaDay * L, 0) + '/din · premium ka ' + (p0 > 0 ? (Math.abs(thetaDay) / p0 * 100).toFixed(1) : '0') + '% roz</div></div>' +
+
+    '<div class="gk"><div class="t">Vega (per +1% IV)</div><div class="v">' + fmtRs(vega1) + '</div>' +
+      '<div class="s">1 lot: ' + fmtRs(vega1 * L, 0) + ' per +1 IV pt</div></div>' +
+
+    '<div class="gk"><div class="t">Expiry par breakeven</div><div class="v">' + fmtN(beExp, 0) + '</div>' +
+      '<div class="s">' + (type === 'CE' ? 'Iske upar spot = profit (expiry par, charges chhodkar)' : 'Iske neeche spot = profit (expiry par, charges chhodkar)') + '</div></div>';
+  $('greeksGrid').innerHTML = tiles;
+
+  /* --- scenario function --- */
+  function scen(S1){
+    var g1 = bsAll(S1, K, T2, r, sig1, type);
+    var p1 = g1.price;
+    var ch = calcCharges(p0, p1, L, chgCfg);
+    var gross = (p1 - p0) * L;
+    var net = gross - ch.total;
+    var chgPct = p0 > 0 ? (p1 / p0 - 1) * 100 : 0;
+    var dS = S1 - S, dSig = sig1 - sigma;
+    var dd = g0.delta * dS;
+    var dg = 0.5 * g0.gamma * dS * dS;
+    var dt = thetaDay * days;
+    var dv = g0.vega * dSig;
+    var resid = (p1 - p0) - (dd + dg + dt + dv);
+    return { S1: S1, p1: p1, gross: gross, net: net, ch: ch, chgPct: chgPct, dd: dd, dg: dg, dt: dt, dv: dv, resid: resid };
+  }
+
+  var S_up = nf($('upLevel').value, S * 1.01);
+  var S_dn = nf($('dnLevel').value, S * 0.99);
+  var rUp = scen(S_up), rDn = scen(S_dn);
+
+  /* --- scenario cards --- */
+  function cardHTML(kind, r){
+    var up = kind === 'up';
+    var cfgc = IDX[state.idx];
+    var pct = (r.S1 / S - 1) * 100;
+    var label = (up ? '🔼 UPSIDE' : '🔽 DOWNSIDE');
+    var arrow = up ? '+' : '';
+    var chips =
+      '<span class="dc ' + signCls(r.dd) + '">Δ ' + fmtR(r.dd) + '</span>' +
+      '<span class="dc ' + signCls(r.dg) + '">Γ ' + fmtR(r.dg) + '</span>' +
+      '<span class="dc ' + signCls(r.dt) + '">Θ ' + fmtR(r.dt) + '</span>' +
+      '<span class="dc ' + signCls(r.dv) + '">Vega ' + fmtR(r.dv) + '</span>' +
+      '<span class="dc ' + signCls(r.resid) + '">Anya ' + fmtR(r.resid) + '</span>';
+    var netCls = r.net >= 0 ? 'pos' : 'neg';
+    var badge = r.net >= 0 ? '<span class="badge win">PROFIT</span>' : '<span class="badge lose">LOSS</span>';
+    var expNote = expired ? '<div class="rc-note">⚠️ ' + fmtN(days, 1) + ' din baad expiry paar — premium = intrinsic value</div>' : '';
+    return '<div class="rcard ' + (up ? 'up' : 'dn') + '">' +
+      '<div class="rc-head"><span class="rc-tag">' + label + '</span>' +
+        '<span class="rc-sub">Kal ' + cfgc.name + ' ' + fmtN(r.S1, 2) + ' par (' + arrow + pct.toFixed(2) + '%)</span></div>' +
+      '<div class="rc-big">' + fmtRs(r.p1) + '</div>' +
+      '<div class="rc-cap">Kal ka Entry Premium (per unit) · Aaj ' + fmtRs(p0) + ' se ' + (r.chgPct >= 0 ? '+' : '') + r.chgPct.toFixed(1) + '%</div>' +
+      '<div class="rc-pnl ' + netCls + '">' + fmtR(r.net, 0) + ' <small>net / lot · gross ' + fmtR(r.gross, 0) + ' · charges ' + fmtRs(r.ch.total, 0) + '</small></div>' +
+      '<div style="margin-top:6px">' + badge + '</div>' +
+      '<div class="rc-chips">' + chips + '</div>' +
+      '<div class="rc-note">Premium kyon badla (aaj ke Greeks se approx, ₹/unit): Δ delta · Γ gamma · Θ theta · Vega IV badlaav</div>' + expNote +
+      '</div>';
+  }
+  $('resUp').innerHTML = cardHTML('up', rUp);
+  $('resDn').innerHTML = cardHTML('dn', rDn);
+
+  /* --- break-even solver --- */
+  function solveBE(useCharges){
+    var chCfg2 = { on: useCharges && chgCfg.on, brok: chgCfg.brok };
+    function f(Sx){
+      var pp = bsAll(Sx, K, T2, r, sig1, type).price;
+      var cc = calcCharges(p0, pp, L, chCfg2);
+      return (pp - p0) * L - cc.total;
+    }
+    var lo = S * 0.2, hi = S * 5;
+    var flo = f(lo), fhi = f(hi);
+    if (!(flo * fhi <= 0)) return null;
+    for (var i = 0; i < 120; i++){
+      var mid = (lo + hi) / 2, fm = f(mid);
+      if (flo * fm <= 0){ hi = mid; fhi = fm; } else { lo = mid; flo = fm; }
+    }
+    return (lo + hi) / 2;
+  }
+  var beNet = solveBE(true), beRaw = solveBE(false);
+  var dirTxt = type === 'CE' ? 'isse upar' : 'isse neeche';
+  var beHtml = '';
+  if (beNet === null || !isFinite(beNet)){
+    beHtml += '<div class="be-line">😐 Break-even nahi nikal paaya — is scenario me charges/premium aisa profit nahi deta.</div>';
+  } else {
+    var dist = beNet - S, distPct = (beNet / S - 1) * 100;
+    beHtml += '<div class="be-line">🎯 Profit ke liye kal ' + IDX[state.idx].name + ' <b>' + fmtN(beNet, 1) + '</b> ya ' + dirTxt + ' khulna chahiye <span class="mut">(' + (beNet >= S ? '+' : '') + fmtN(dist, 1) + ' pts · ' + (distPct >= 0 ? '+' : '') + distPct.toFixed(2) + '%)</span></div>';
+    if (beRaw !== null && isFinite(beRaw)){
+      beHtml += '<div class="be-sub">Bina charges (sirf theta recover karne ke liye): <b>' + fmtN(beRaw, 1) + '</b> (' + ((beRaw / S - 1) * 100 >= 0 ? '+' : '') + ((beRaw / S - 1) * 100).toFixed(2) + '%) · ' + (days >= 1 ? 'ye 1 din ke theta ka asar hai' : '') + '</div>';
+    }
+    var ch0 = calcCharges(p0, p0, L, chgCfg);
+    if (chgCfg.on) beHtml += '<div class="be-chg">1 lot par total charges ≈ ' + fmtRs(ch0.total, 0) + ' → brokerage ' + fmtRs(ch0.brok, 0) + ' · STT ' + fmtRs(ch0.stt, 1) + ' · txn ' + fmtRs(ch0.txn, 1) + ' · SEBI ' + fmtRs(ch0.sebi, 2) + ' · stamp ' + fmtRs(ch0.stamp, 2) + ' · GST ' + fmtRs(ch0.gst, 1) + '</div>';
+  }
+  beHtml += '<div class="be-sub" style="margin-top:8px">📌 Aaj 1 lot ka premium kharch: <b>' + fmtRs(lotCost, 0) + '</b> (' + fmtRs(p0) + ' × ' + L + ') · ' + (expired ? 'Scenario expiry ke baad ka hai' : fmtN(days, 1) + ' din hold, T‑' + fmtN(Math.max(dte - days, 0), 1) + 'd par repricing') + '</div>';
+  $('beCard').innerHTML = beHtml;
+
+  /* --- scenario table --- */
+  var rows = '';
+  var steps = [-3, -2.5, -2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2, 2.5, 3];
+  var upRowPct = state.upPct, dnRowPct = state.dnPct;
+  for (var i = 0; i < steps.length; i++){
+    var pct = steps[i];
+    var Sx = S * (1 + pct / 100);
+    var rr = scen(Sx);
+    var cls = '';
+    if (Math.abs(pct - upRowPct) < 0.26) cls = ' class="upRow"';
+    else if (Math.abs(pct - dnRowPct) < 0.26) cls = ' class="dnRow"';
+    rows += '<tr' + cls + '>' +
+      '<td>' + (pct > 0 ? '+' : '') + pct.toFixed(1) + '%</td>' +
+      '<td>' + fmtN(Sx, 2) + '</td>' +
+      '<td>' + fmtRs(rr.p1) + '</td>' +
+      '<td class="' + (rr.chgPct >= 0 ? 'pos' : 'neg') + '">' + (rr.chgPct >= 0 ? '+' : '') + rr.chgPct.toFixed(1) + '%</td>' +
+      '<td class="' + (rr.net >= 0 ? 'pos' : 'neg') + '" style="font-weight:800">' + fmtR(rr.net, 0) + '</td>' +
+      '</tr>';
+  }
+  $('tblBody').innerHTML = rows;
+
+  /* --- store for copy --- */
+  lastCalc = { cfg: cfg, S: S, K: K, type: type, expMs: expMs, p0: p0, sigma: sigma, g0: g0, L: L, days: days,
+               ivChg: ivChg, rUp: rUp, rDn: rDn, beNet: beNet, thetaDay: thetaDay, vega1: vega1 };
+}
+
+/* ---------- copy summary ---------- */
+function buildSummary(){
+  var lc = lastCalc; if (!lc) return '';
+  var d = new Date(lc.expMs + 19800000);
+  var expStr = d.getUTCDate() + ' ' + MON[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  var s = '';
+  s += '📊 BTST Calculator — ' + lc.cfg.name + ' ' + expStr + ' ' + lc.type + ' ' + fmtN(lc.K, 0) + '\n';
+  s += 'Spot: ' + fmtN(lc.S, 2) + ' | IV: ' + fmtN(lc.sigma * 100, 1) + '% | Premium: ' + fmtRs(lc.p0) + ' (1 lot ₹' + fmtN(lc.p0 * lc.L, 0) + ')\n';
+  s += 'Greeks: Δ ' + lc.g0.delta.toFixed(3) + ' | Γ ' + lc.g0.gamma.toFixed(5) + ' | Θ −' + fmtRs(Math.abs(lc.thetaDay)) + '/day | Vega ' + fmtRs(lc.vega1) + '/+1%IV\n';
+  s += '🔼 ' + fmtN(lc.rUp.S1, 2) + ': premium ' + fmtRs(lc.rUp.p1) + ' → net ' + fmtR(lc.rUp.net, 0) + '/lot\n';
+  s += '🔽 ' + fmtN(lc.rDn.S1, 2) + ': premium ' + fmtRs(lc.rDn.p1) + ' → net ' + fmtR(lc.rDn.net, 0) + '/lot\n';
+  if (lc.beNet !== null && isFinite(lc.beNet)) s += 'Break-even (net, ' + fmtN(lc.days, 1) + 'd baad): ' + fmtN(lc.beNet, 1) + '\n';
+  s += '⏱ Hold: ' + fmtN(lc.days, 1) + ' din · IV change: ' + (lc.ivChg >= 0 ? '+' : '') + lc.ivChg + '%\n';
+  s += 'Note: Black-Scholes estimate — actual IV/skew/liquidity se fark ho sakta hai. Educational only.';
+  return s;
+}
+function doCopy(){
+  var txt = buildSummary();
+  var msg = $('copyMsg');
+  msg.style.opacity = 1;
+  setTimeout(function(){ msg.style.opacity = 0; }, 2200);
+  function fallback(){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) {
+      window.prompt('Copy karo:', txt);
+    }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).catch(fallback);
+  } else fallback();
+}
+
+/* ---------- LIVE DATA (Upstox/Groww via /api/oc proxy) ---------- */
+var live = { oc: null, auto: false };
+
+function liveIsFile(){ return location.protocol === 'file:'; }
+function setLiveStatus(kind, msg){
+  var st = $('liveStatus');
+  if (!st) return;
+  var cls = kind === 'ok' ? '' : (kind === 'min' ? ' wait' : ' off');
+  st.innerHTML = '<span class="liveDot' + cls + '"></span>' + msg;
+}
+function expireIsoToEntry(iso){
+  var p = iso.split('-').map(Number);
+  return { ms: at1530(p[0], p[1] - 1, p[2]), y: p[0], m: p[1] - 1, d: p[2] };
+}
+function setModeUI(mode){
+  state.mode = mode;
+  var mBtns = document.querySelectorAll('#segMode button');
+  for (var q = 0; q < mBtns.length; q++) mBtns[q].classList.toggle('on', mBtns[q].dataset.mode === mode);
+  $('wrapIV').style.display = mode === 'iv' ? '' : 'none';
+  $('wrapMkt').style.display = mode === 'mkt' ? '' : 'none';
+}
+var liveRetry = { n: 0, timer: null, inflight: false };
+function fetchLive(opts){
+  opts = opts || {};
+  if (liveIsFile()){
+    setLiveStatus('min', 'Offline file mode — live data ke liye server chalao: <b>python3 server.py</b> → localhost:8000');
+    return;
+  }
+  if (liveRetry.inflight) return; // ek hi waqt ek hi request — overlap nahi
+  if (liveRetry.timer){ clearTimeout(liveRetry.timer); liveRetry.timer = null; }
+  var reqIso = toDateInput(state.expiryMs || Date.now());
+  var qs = '/api/oc?index=' + state.idx + (opts.noExpiry ? '' : ('&expiry=' + encodeURIComponent(reqIso)));
+  if (!opts.silent){
+    setLiveStatus('min', 'Live data aa raha hai…');
+    $('btnLive').disabled = true;
+  }
+  liveRetry.inflight = true;
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var to = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 75000) : null;
+  fetch(qs, ctrl ? { signal: ctrl.signal } : undefined).then(function(r){ return r.json(); }).then(function(d){
+    liveRetry.inflight = false;
+    if (to) clearTimeout(to);
+    if (liveRetry.timer){ clearTimeout(liveRetry.timer); liveRetry.timer = null; }
+    liveRetry.n = 0;
+    $('btnLive').disabled = false;
+    if (!d.ok){
+      setLiveStatus('err', 'Live data nahi mila (' + (d.error || 'error') + ') — manual mode me chalao');
+      return;
+    }
+    // BTST default: agar current expiry aaj/kal khatam ho rahi hai (<1 din), next expiry chuno
+    if (opts.noExpiry && d.expiries && d.expiries.length){
+      var nowX = Date.now(), servedE = null;
+      for (var i1 = 0; i1 < d.expiries.length; i1++){ if (d.expiries[i1] === d.expiry) servedE = expireIsoToEntry(d.expiries[i1]); }
+      if (servedE && (servedE.ms - nowX) / 86400000 < 1){
+        for (var i2 = 0; i2 < d.expiries.length; i2++){
+          var eNext = expireIsoToEntry(d.expiries[i2]);
+          if (eNext.ms - nowX > 1.2 * 86400000){
+            state.expiryMs = eNext.ms;
+            state.expList = d.expiries.map(expireIsoToEntry);
+            renderExpChips();
+            $('expDate').value = toDateInput(eNext.ms);
+            fetchLive(); // is expiry ka chain lao
+            return;
+          }
+        }
+      }
+    }
+    var mismatch = !opts.noExpiry && d.expiry && reqIso && d.expiry !== reqIso;
+    applyLive(d, true);
+    if (mismatch){
+      setLiveStatus('ok', '<b>LIVE</b> — ' + (d.name || state.idx) + ' spot ' + fmtN(d.spot, 2) + ' · ' + reqIso + ' ka live data nahi mila, current expiry ' + d.expiry + ' dikha rahe hain');
+    }
+  }).catch(function(err){
+    liveRetry.inflight = false;
+    if (to) clearTimeout(to);
+    $('btnLive').disabled = false;
+    liveRetry.n++;
+    var coldStart = (err && err.name === 'AbortError');
+    if (liveRetry.n <= 5){
+      setLiveStatus('err', '⚠️ Server ' + (coldStart ? 'thaam raha hai (cold start)' : 'so raha hai') + ' — 20 sec me auto-retry (' + liveRetry.n + '/5) ya ⚡ Live Data dobara dabao. <b>Manual mode chal raha hai ✅</b>');
+      if (liveRetry.timer) clearTimeout(liveRetry.timer);
+      liveRetry.timer = setTimeout(function(){ fetchLive(); }, 20000);
+    } else {
+      setLiveStatus('err', '❌ Server 5 baar try ke baad bhi nahi aaya — network ya server down. <b>Manual mode chal raha hai</b>; thodi der baad ⚡ Live Data dabao.');
+    }
+  });
+}
+function applyLive(d, allowPremium){
+  live.oc = d;
+  live.auto = true;
+  if (d.lot) IDX[state.idx].lot = d.lot;
+  if (d.spot) $('spot').value = d.spot;
+  if (d.expiries && d.expiries.length){
+    var nowMs = Date.now();
+    state.expList = d.expiries.map(expireIsoToEntry);
+    var found = null;
+    // payload ki expiry hi select karo (data usi ka hai)
+    for (var i = 0; i < state.expList.length; i++){
+      if (d.expiry && toDateInput(state.expList[i].ms) === d.expiry) found = state.expList[i];
+    }
+    if (!found){
+      var curIso = toDateInput(state.expiryMs || nowMs);
+      for (var k = 0; k < state.expList.length; k++){ if (toDateInput(state.expList[k].ms) === curIso) found = state.expList[k]; }
+    }
+    if (!found){
+      for (var j = 0; j < state.expList.length; j++){ if (state.expList[j].ms - nowMs > 1.2 * 86400000){ found = state.expList[j]; break; } }
+    }
+    if (!found) found = state.expList[0];
+    state.expiryMs = found.ms;
+    renderExpChips();
+    $('expDate').value = toDateInput(state.expiryMs);
+  }
+  if (allowPremium === false){
+    $('strikeChips').style.display = 'none';
+    syncLevels(); calc();
+    return;
+  }
+  setModeUI('mkt');
+  renderStrikeChips();
+  applyContract(true);
+  syncLevels();
+  var t = new Date(d.fetchedAt || Date.now());
+  var hh = t.getHours(), ap = hh >= 12 ? 'pm' : 'am'; hh = hh % 12; if (hh === 0) hh = 12;
+  var srcName = d.source === 'upstox' ? 'Upstox' : 'Groww';
+  setLiveStatus('ok', '<b>LIVE</b> — ' + (d.name || state.idx) + ' spot ' + fmtN(d.spot, 2) + ' · ' + srcName + ' se ' + hh + ':' + pad2(t.getMinutes()) + ':' + pad2(t.getSeconds()) + ' ' + ap + ' · auto-refresh 45s');
+  $('spotHint').textContent = '⚡ LIVE spot (' + srcName + ') — edit kar sakte ho';
+  $('btnLiveRefresh').style.display = '';
+  calc();
+}
+function findContract(){
+  if (!live.oc || !live.oc.contracts) return null;
+  var K = nf($('strike').value, 0);
+  for (var i = 0; i < live.oc.contracts.length; i++){
+    if (Math.abs(live.oc.contracts[i].strike - K) < 0.01) return live.oc.contracts[i];
+  }
+  return null;
+}
+function applyContract(force){
+  if (!live.oc) return;
+  var c = findContract();
+  var note = $('liveGreeksNote');
+  if (!c){
+    if (note) note.innerHTML = '';
+    return;
+  }
+  var side = state.type === 'CE' ? c.ce : c.pe;
+  if (live.auto || force){
+    if (side.ltp > 0.01) $('mktPrem').value = side.ltp.toFixed(2);
+    if (side.iv > 0.01) $('iv').value = side.iv.toFixed(2);
+  }
+  if (note){
+    if (side.delta !== null && side.delta !== undefined){
+      var noteSrc = (live.oc && live.oc.source === 'upstox') ? 'Upstox' : 'Groww';
+      note.innerHTML = '📡 <b>' + noteSrc + ' ke live greeks</b> (' + state.type + ' ' + fmtN(c.strike, 0) + '): Δ ' + Number(side.delta).toFixed(3) +
+        ' · Γ ' + Number(side.gamma).toFixed(4) + ' · Θ ' + Number(side.theta).toFixed(2) + '/din · Vega ' + Number(side.vega).toFixed(2) +
+        ' · IV ' + fmtN(side.iv, 2) + '% — model greeks inse milte‑julte hain';
+    } else note.innerHTML = '';
+  }
+  calc();
+}
+function renderStrikeChips(){
+  var box = $('strikeChips');
+  if (!live.oc || !live.oc.contracts || !live.oc.contracts.length){ box.style.display = 'none'; return; }
+  var S = live.oc.spot, cs = live.oc.contracts;
+  var ai = 0, best = 1e18;
+  for (var i = 0; i < cs.length; i++){ var dd = Math.abs(cs[i].strike - S); if (dd < best){ best = dd; ai = i; } }
+  var from = Math.max(0, ai - 4), to = Math.min(cs.length - 1, ai + 4);
+  var Know = nf($('strike').value, 0);
+  var html = '';
+  for (var j = from; j <= to; j++){
+    var c = cs[j];
+    var side = state.type === 'CE' ? c.ce : c.pe;
+    var ltpTxt = side.ltp > 0.01 ? ('₹' + fmtN(side.ltp, side.ltp >= 100 ? 0 : 1)) : '—';
+    var on = Math.abs(c.strike - Know) < 0.01 ? ' on' : '';
+    html += '<button class="chip smc' + on + '" data-k="' + c.strike + '">' + fmtN(c.strike, 0) + '<small>' + state.type + ' ' + ltpTxt + '</small></button>';
+  }
+  box.innerHTML = html;
+  box.style.display = '';
+}
+
+/* ---------- wiring ---------- */
+(function init(){
+  // index chips
+  var idxButtons = document.querySelectorAll('#idxChips .chip');
+  for (var i = 0; i < idxButtons.length; i++){
+    idxButtons[i].addEventListener('click', function(){ setIndex(this.dataset.idx); });
+  }
+  // expiry chips (delegated)
+  $('expChips').addEventListener('click', function(ev){
+    var b = ev.target.closest('.chip'); if (!b) return;
+    state.expiryMs = parseFloat(b.dataset.ms);
+    $('expDate').value = toDateInput(state.expiryMs);
+    renderExpChips();
+    calc();
+  });
+  $('expDate').addEventListener('change', function(){
+    var v = this.value; if (!v) return;
+    var p = v.split('-').map(Number);
+    state.expiryMs = at1530(p[0], p[1] - 1, p[2]);
+    renderExpChips();
+    calc();
+  });
+  // spot
+  $('spot').addEventListener('input', function(){ syncLevels(); calc(); });
+  // strike
+  $('strike').addEventListener('input', calc);
+  $('btnStrikeMinus').addEventListener('click', function(){
+    var step = IDX[state.idx].step;
+    $('strike').value = Math.max(0, nf($('strike').value, 0) - step); calc();
+  });
+  $('btnStrikePlus').addEventListener('click', function(){
+    var step = IDX[state.idx].step;
+    $('strike').value = nf($('strike').value, 0) + step; calc();
+  });
+  $('btnStrikeATM').addEventListener('click', function(){
+    var step = IDX[state.idx].step;
+    var S = nf($('spot').value, IDX[state.idx].spot);
+    $('strike').value = Math.round(S / step) * step; calc();
+  });
+  // option type
+  var tBtns = document.querySelectorAll('#segType button');
+  for (var j = 0; j < tBtns.length; j++){
+    tBtns[j].addEventListener('click', function(){
+      state.type = this.dataset.type;
+      for (var k = 0; k < tBtns.length; k++){
+        tBtns[k].classList.toggle('on', tBtns[k].dataset.type === state.type);
+        tBtns[k].classList.toggle('ceOn', tBtns[k].dataset.type === 'CE' && tBtns[k].classList.contains('on'));
+        tBtns[k].classList.toggle('peOn', tBtns[k].dataset.type === 'PE' && tBtns[k].classList.contains('on'));
+      }
+      calc();
+    });
+  }
+  // premium mode
+  var mBtns = document.querySelectorAll('#segMode button');
+  for (var m = 0; m < mBtns.length; m++){
+    mBtns[m].addEventListener('click', function(){
+      var newMode = this.dataset.mode;
+      if (newMode === state.mode) return;
+      if (newMode === 'mkt'){ // prefill with currently computed premium
+        var S = nf($('spot').value, IDX[state.idx].spot);
+        var K = nf($('strike').value, S);
+        var T1 = Math.max((state.expiryMs - Date.now()) / MSY, MIN_T);
+        var sig = Math.max(nf($('iv').value, IDX[state.idx].iv), 0.1) / 100;
+        $('mktPrem').value = bsAll(S, K, T1, nf($('rate').value, 6.5) / 100, sig, state.type).price.toFixed(2);
+      }
+      state.mode = newMode;
+      for (var q = 0; q < mBtns.length; q++) mBtns[q].classList.toggle('on', mBtns[q].dataset.mode === newMode);
+      $('wrapIV').style.display = state.mode === 'iv' ? '' : 'none';
+      $('wrapMkt').style.display = state.mode === 'mkt' ? '' : 'none';
+      calc();
+    });
+  }
+  // scenario chips
+  $('upChips').addEventListener('click', function(ev){
+    var b = ev.target.closest('.chip'); if (!b) return;
+    state.upPct = parseFloat(b.dataset.pct); syncLevels(); calc();
+  });
+  $('dnChips').addEventListener('click', function(ev){
+    var b = ev.target.closest('.chip'); if (!b) return;
+    state.dnPct = parseFloat(b.dataset.pct); syncLevels(); calc();
+  });
+  $('upLevel').addEventListener('input', function(){
+    var S = nf($('spot').value, IDX[state.idx].spot);
+    var lv = parseFloat(this.value);
+    if (isFinite(lv) && S > 0){ state.upPct = (lv / S - 1) * 100; markPctChips(); }
+    calc();
+  });
+  $('dnLevel').addEventListener('input', function(){
+    var S = nf($('spot').value, IDX[state.idx].spot);
+    var lv = parseFloat(this.value);
+    if (isFinite(lv) && S > 0){ state.dnPct = (lv / S - 1) * 100; markPctChips(); }
+    calc();
+  });
+  // IV change chips
+  $('ivChgChips').addEventListener('click', function(ev){
+    var b = ev.target.closest('.chip'); if (!b) return;
+    $('ivChg').value = b.dataset.chg;
+    markIvChips();
+    calc();
+  });
+  $('ivChg').addEventListener('input', function(){ markIvChips(); calc(); });
+  // plain live inputs
+  ['iv', 'mktPrem', 'days', 'rate', 'brok'].forEach(function(id){
+    $(id).addEventListener('input', calc);
+  });
+  $('chgOn').addEventListener('change', calc);
+  // copy + reset
+  $('copyBtn').addEventListener('click', doCopy);
+  $('resetBtn').addEventListener('click', function(){
+    state.upPct = 1; state.dnPct = -1; state.mode = 'iv'; state.type = 'CE';
+    $('days').value = 1; $('ivChg').value = 0; $('rate').value = 6.5; $('brok').value = 20; $('chgOn').checked = true;
+    var mBtns2 = document.querySelectorAll('#segMode button');
+    for (var q = 0; q < mBtns2.length; q++) mBtns2[q].classList.toggle('on', mBtns2[q].dataset.mode === 'iv');
+    var tBtns2 = document.querySelectorAll('#segType button');
+    for (var t = 0; t < tBtns2.length; t++){
+      tBtns2[t].classList.toggle('on', tBtns2[t].dataset.type === 'CE');
+      tBtns2[t].classList.toggle('ceOn', tBtns2[t].dataset.type === 'CE');
+      tBtns2[t].classList.toggle('peOn', false);
+    }
+    $('wrapIV').style.display = ''; $('wrapMkt').style.display = 'none';
+    markIvChips();
+    setIndex('NIFTY');
+  });
+  function markIvChips(){
+    var cur = nf($('ivChg').value, 0);
+    var cs = document.querySelectorAll('#ivChgChips .chip');
+    for (var c = 0; c < cs.length; c++) cs[c].classList.toggle('on', parseFloat(cs[c].dataset.chg) === cur);
+  }
+  window.__markIvChips = markIvChips;
+  // live data wiring
+  $('btnLive').addEventListener('click', function(){ liveRetry.n = 0; fetchLive(); });
+  $('btnLiveRefresh').addEventListener('click', function(){ liveRetry.n = 0; fetchLive(); });
+  $('strikeChips').addEventListener('click', function(ev){
+    var b = ev.target.closest('.chip'); if (!b) return;
+    $('strike').value = b.dataset.k;
+    live.auto = true;
+    renderStrikeChips();
+    applyContract(true);
+    syncLevels();
+  });
+  $('strike').addEventListener('input', function(){
+    if (!live.oc) return;
+    live.auto = true;
+    applyContract(false);
+    renderStrikeChips();
+  });
+  $('mktPrem').addEventListener('input', function(){ live.auto = false; });
+  var tBtnsL = document.querySelectorAll('#segType button');
+  for (var tl = 0; tl < tBtnsL.length; tl++){
+    tBtnsL[tl].addEventListener('click', function(){
+      if (live.oc){ live.auto = true; renderStrikeChips(); applyContract(true); }
+    });
+  }
+  $('expChips').addEventListener('click', function(ev){
+    var b = ev.target.closest('.chip'); if (b && !liveIsFile() && live.oc) fetchLive();
+  });
+  $('expDate').addEventListener('change', function(){ if (!liveIsFile() && live.oc) fetchLive(); });
+  setInterval(function(){
+    if (document.visibilityState === 'visible' && live.oc && !liveIsFile()) fetchLive({ silent: true });
+  }, 45000);
+
+  // initial
+  setIndex('NIFTY');
+  markIvChips();
+})();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c00f1b7932ffa2',t:'MTc5NzYxNjc0MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c00f1b7932ffa2',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
