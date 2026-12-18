@@ -883,19 +883,29 @@ function setModeUI(mode){
   $('wrapIV').style.display = mode === 'iv' ? '' : 'none';
   $('wrapMkt').style.display = mode === 'mkt' ? '' : 'none';
 }
+var liveRetry = { n: 0, timer: null, inflight: false };
 function fetchLive(opts){
   opts = opts || {};
   if (liveIsFile()){
     setLiveStatus('min', 'Offline file mode — live data ke liye server chalao: <b>python3 server.py</b> → localhost:8000');
     return;
   }
+  if (liveRetry.inflight) return; // ek hi waqt ek hi request — overlap nahi
+  if (liveRetry.timer){ clearTimeout(liveRetry.timer); liveRetry.timer = null; }
   var reqIso = toDateInput(state.expiryMs || Date.now());
   var qs = '/api/oc?index=' + state.idx + (opts.noExpiry ? '' : ('&expiry=' + encodeURIComponent(reqIso)));
   if (!opts.silent){
     setLiveStatus('min', 'Live data aa raha hai…');
     $('btnLive').disabled = true;
   }
-  fetch(qs).then(function(r){ return r.json(); }).then(function(d){
+  liveRetry.inflight = true;
+  var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  var to = ctrl ? setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 75000) : null;
+  fetch(qs, ctrl ? { signal: ctrl.signal } : undefined).then(function(r){ return r.json(); }).then(function(d){
+    liveRetry.inflight = false;
+    if (to) clearTimeout(to);
+    if (liveRetry.timer){ clearTimeout(liveRetry.timer); liveRetry.timer = null; }
+    liveRetry.n = 0;
     $('btnLive').disabled = false;
     if (!d.ok){
       setLiveStatus('err', 'Live data nahi mila (' + (d.error || 'error') + ') — manual mode me chalao');
@@ -924,9 +934,19 @@ function fetchLive(opts){
     if (mismatch){
       setLiveStatus('ok', '<b>LIVE</b> — ' + (d.name || state.idx) + ' spot ' + fmtN(d.spot, 2) + ' · ' + reqIso + ' ka live data nahi mila, current expiry ' + d.expiry + ' dikha rahe hain');
     }
-  }).catch(function(){
+  }).catch(function(err){
+    liveRetry.inflight = false;
+    if (to) clearTimeout(to);
     $('btnLive').disabled = false;
-    setLiveStatus('err', 'Server se connect nahi hua — manual mode me chalao (python3 server.py)');
+    liveRetry.n++;
+    var coldStart = (err && err.name === 'AbortError');
+    if (liveRetry.n <= 5){
+      setLiveStatus('err', '⚠️ Server ' + (coldStart ? 'thaam raha hai (cold start)' : 'so raha hai') + ' — 20 sec me auto-retry (' + liveRetry.n + '/5) ya ⚡ Live Data dobara dabao. <b>Manual mode chal raha hai ✅</b>');
+      if (liveRetry.timer) clearTimeout(liveRetry.timer);
+      liveRetry.timer = setTimeout(function(){ fetchLive(); }, 20000);
+    } else {
+      setLiveStatus('err', '❌ Server 5 baar try ke baad bhi nahi aaya — network ya server down. <b>Manual mode chal raha hai</b>; thodi der baad ⚡ Live Data dabao.');
+    }
   });
 }
 function applyLive(d, allowPremium){
@@ -1152,8 +1172,8 @@ function renderStrikeChips(){
   }
   window.__markIvChips = markIvChips;
   // live data wiring
-  $('btnLive').addEventListener('click', function(){ fetchLive(); });
-  $('btnLiveRefresh').addEventListener('click', function(){ fetchLive(); });
+  $('btnLive').addEventListener('click', function(){ liveRetry.n = 0; fetchLive(); });
+  $('btnLiveRefresh').addEventListener('click', function(){ liveRetry.n = 0; fetchLive(); });
   $('strikeChips').addEventListener('click', function(ev){
     var b = ev.target.closest('.chip'); if (!b) return;
     $('strike').value = b.dataset.k;
@@ -1188,5 +1208,6 @@ function renderStrikeChips(){
   markIvChips();
 })();
 </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c00f1b7932ffa2',t:'MTc5NzYxNjc0MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c00f1b7932ffa2',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
